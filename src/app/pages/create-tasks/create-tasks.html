@@ -1,0 +1,65 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-6 md:p-10">
+  <div
+    class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-gray-100 w-full max-w-md hover:shadow-blue-200 transition-shadow">
+
+    <!-- Header -->
+    <div class="mb-8 text-center">
+      <div
+        class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900">Create New Task</h1>
+      <p class="text-gray-400 text-sm md:text-base mt-1">Add your task and stay organized</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <!-- Task Name -->
+      <div class="relative">
+        <label for="task_name" class="block text-xs font-semibold text-gray-500 mb-1">Task Name</label>
+        <input id="task_name" type="text" formControlName="task_name"
+          placeholder="What needs to be done?"
+          class="w-full px-4 py-3 bg-gray-50 border rounded-xl focus:ring-2 focus:ring-blue-200 focus:border-blue-400 outline-none transition-all text-gray-900 placeholder-gray-300"
+          [class.border-red-400]="taskForm.get('task_name')?.invalid && taskForm.get('task_name')?.touched" />
+        <p *ngIf="taskForm.get('task_name')?.invalid && taskForm.get('task_name')?.touched"
+          class="text-xs text-red-500 mt-1">Task name is required.</p>
+      </div>
+
+      <!-- Description -->
+      <div class="relative">
+        <label for="description" class="block text-xs font-semibold text-gray-500 mb-1">Description</label>
+        <textarea id="description" formControlName="description" rows="3"
+          placeholder="Any extra details..."
+          class="w-full px-4 py-3 bg-gray-50 border rounded-xl focus:ring-2 focus:ring-blue-200 focus:border-blue-400 outline-none text-gray-900 placeholder-gray-300 resize-none"
+          [class.border-red-400]="taskForm.get('description')?.invalid && taskForm.get('description')?.touched"></textarea>
+        <p *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched"
+          class="text-xs text-red-500 mt-1">Description is required.</p>
+      </div>
+
+      <!-- Task Date -->
+      <div class="relative">
+        <label for="task_date" class="block text-xs font-semibold text-gray-500 mb-1">Due Date</label>
+        <input id="task_date" type="date" formControlName="task_date"
+          class="w-full px-4 py-3 bg-gray-50 border rounded-xl focus:ring-2 focus:ring-blue-200 focus:border-blue-400 outline-none text-gray-900 cursor-pointer"
+          [class.border-red-400]="taskForm.get('task_date')?.invalid && taskForm.get('task_date')?.touched" />
+        <p *ngIf="taskForm.get('task_date')?.invalid && taskForm.get('task_date')?.touched"
+          class="text-xs text-red-500 mt-1">Please select a valid date.</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-4">
+        <button type="button" (click)="router.navigate(['/'])"
+          class="flex-1 px-5 py-3 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-100 hover:text-gray-700 font-semibold transition-all active:scale-95">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="taskForm.invalid"
+          class="flex-1 px-5 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-md transition-all active:scale-95">
+          Save Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
